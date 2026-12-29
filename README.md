@@ -1,47 +1,74 @@
+<!-- BANNER: reutiliza o GIF de apresentação já publicado no repositório original; nenhum arquivo do original é alterado. -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Rafael-TOZATO/tozato-ai-core/main/tozato-ai-core-banner.gif" alt="Tozato AI Core animated banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/Rafael-TOZATO/tozato-ai-core/main/tozato-ai-core-banner.gif" alt="Tozato AI Core — banner de apresentação" width="100%" />
 </p>
 
-<h1 align="center">TOZATO AI CORE — DEMO</h1>
-<p align="center"><strong>Ambiente demonstrativo independente para apresentação de fluxos de assistência técnica e engenharia de software apoiados por IA.</strong></p>
+<h1 align="center">Tozato AI Core Demo</h1>
+<p align="center"><strong>Ambiente demonstrativo independente para apresentação de uma experiência de assistência técnica apoiada por inteligência artificial.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-demo%20p%C3%BAblica-0D9488?style=for-the-badge" alt="Status: demo pública" />
+  <img src="https://img.shields.io/badge/Status-Demo%20P%C3%BAblica-0A7F65?style=for-the-badge" alt="Status: Demo Pública" />
   <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/license-not%20specified-lightgrey?style=for-the-badge" alt="License not specified" />
+  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel" alt="Deploy Vercel" />
 </p>
 
-> **Escopo e segurança:** este repositório é uma demonstração pública independente. Não é o produto original, não é uma cópia integral do repositório de produção e não se conecta aos ambientes, credenciais, dados ou serviços privados do Tozato AI Core.
+---
 
 ## Visão geral
 
-O Tozato AI Core Demo apresenta uma interface web responsiva para demonstrar a experiência de interação com um assistente técnico, a submissão de solicitações de análise e a visualização de atividades de um fluxo de trabalho. A versão inicial utiliza respostas e estados ilustrativos, sem executar inferência ou operações reais.
+O **Tozato AI Core Demo** apresenta uma interface web de referência para interação com um assistente técnico, visualização de atividades e demonstração de fluxos de trabalho relacionados à análise de projetos de software. O repositório é uma implementação demonstrativa isolada, destinada à avaliação da interface e da experiência de uso.
 
-## Capacidades demonstradas
+> **Aviso de escopo:** esta publicação é uma demonstração independente. Não representa uma instalação operacional do produto local, não é uma cópia integral do repositório de produção e não estabelece conexão com os ambientes originais.
 
-- Interface de solicitação de análise técnica.
-- Área de resposta demonstrativa.
-- Painel de atividades com estados ilustrativos.
-- Identificação visual persistente do ambiente DEMO.
-- Layout responsivo para desktop e dispositivos móveis.
-- Base independente para evolução da experiência pública.
+## Objetivos
+
+- Apresentar uma interface web responsiva para interação com um assistente técnico.
+- Demonstrar componentes de solicitação, resposta e acompanhamento de atividades.
+- Disponibilizar uma base independente para evolução e validação da experiência pública.
+- Manter separação entre demonstração hospedada e execução local de modelos e ferramentas.
 
 ## Arquitetura e tecnologias
 
 | Camada | Tecnologia |
 |---|---|
-| Framework | Next.js 16 |
+| Framework web | Next.js 16 |
 | Interface | React 19 |
-| Linguagem | TypeScript |
+| Linguagem | TypeScript 5 |
 | Estilização | CSS |
-| Runtime | Node.js |
-| Hospedagem planejada | Vercel |
+| Execução | Node.js |
+| Hospedagem prevista | Vercel |
 
-## Executar localmente
+A aplicação utiliza componentes React no cliente para controlar a interação demonstrativa. A experiência apresentada não depende de serviços externos de inferência.
 
-**Requisitos:** Node.js 20.9 ou superior e npm.
+## Funcionalidades demonstrativas
+
+- Interface de solicitação de análise técnica.
+- Estado visual de execução simulada.
+- Área de resposta demonstrativa.
+- Painel de atividades com estados ilustrativos.
+- Layout responsivo para desktop e dispositivos móveis.
+- Identificação visual permanente do ambiente DEMO.
+
+## Limitações funcionais e segurança
+
+Esta versão não executa inferência de IA e não deve ser interpretada como um agente operacional. Especificamente:
+
+- Não conecta ao Ollama, Qwen, OpenCode ou a modelos locais.
+- Não acessa arquivos, processos ou recursos do computador do visitante.
+- Não executa comandos, alterações de código ou operações em repositórios.
+- Não contém credenciais, tokens, dados pessoais ou históricos de produção.
+- Os estados e resultados exibidos são exemplos para demonstração da interface.
+
+Não inserir segredos ou credenciais neste repositório. Integrações futuras devem utilizar serviços isolados, autenticação apropriada, controles de acesso e variáveis de ambiente configuradas na plataforma de hospedagem.
+
+## Requisitos
+
+- Node.js 20.9 ou superior.
+- npm.
+
+## Instalação e execução local
 
 ```bash
 npm install
@@ -50,51 +77,38 @@ npm run dev
 
 Acesse http://localhost:3000.
 
-### Build de produção
+## Build e execução de produção
 
 ```bash
 npm run build
 npm start
 ```
 
-## Publicação
+## Publicação na Vercel
 
-O repositório pode ser importado como projeto independente na Vercel, utilizando a configuração padrão de Next.js. Não vincule este projeto ao projeto Vercel de produção e não reutilize variáveis de ambiente, tokens ou credenciais do ambiente original.
+Conecte este repositório a um projeto Vercel independente por meio da importação Git. Utilize a configuração padrão de Next.js. Não vincule este projeto ao projeto Vercel de produção do Tozato AI Core nem reutilize variáveis de ambiente, credenciais ou serviços privados do ambiente original.
 
-## Limites funcionais desta versão
-
-- Não executa Ollama, Qwen, OpenCode ou qualquer modelo de IA.
-- Não acessa arquivos, processos ou recursos do computador do visitante.
-- Não executa comandos nem modifica projetos ou repositórios.
-- Não contém credenciais, tokens, dados pessoais ou histórico de produção.
-- As interações e saídas exibidas são simulações estáticas de interface.
-
-Integrações futuras deverão ser implementadas em serviços isolados, com autenticação, autorização, validação de entradas, tratamento de falhas, observabilidade e gestão segura de segredos.
-
-## Estrutura
+## Estrutura do projeto
 
 ```text
-app/
-  globals.css
-  layout.tsx
-  page.tsx
-package.json
-next.config.ts
-tsconfig.json
-eslint.config.mjs
-.env.example
-.gitignore
-README.md
+tozato-ai-core-demo/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── .env.example
+├── .gitignore
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── README.md
+└── tsconfig.json
 ```
 
-## Pacote de distribuição
+## Evolução
 
-O arquivo `tozato-ai-core-demo-publicacao.zip` contém a estrutura inicial do projeto para distribuição e instalação local. Consulte o próprio pacote e este README antes de configurar integrações externas.
-
-## Governança da demonstração
-
-Este repositório deve permanecer isolado do produto original. Alterações na demo não devem modificar o repositório `tozato-ai-core`, seu aplicativo publicado ou suas configurações de produção.
+A evolução desta demonstração deve preservar o isolamento em relação à instalação local e ao ambiente de produção. Qualquer integração real deverá ser implementada e documentada explicitamente, com revisão de segurança, tratamento de falhas, observabilidade e gestão adequada de segredos.
 
 ---
 
-<p align="center"><strong>TOZATO AI CORE · DEMO INDEPENDENTE</strong><br/>Demonstração pública · Documentação em português (Brasil)</p>
+<p align="center"><strong>Tozato AI Core Demo</strong><br/>Demonstração pública independente · v0.1.0 · Documentação em Português (Brasil)</p>
