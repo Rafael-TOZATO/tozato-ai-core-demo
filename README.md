@@ -101,9 +101,38 @@ tozato-ai-core-demo/
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
+├── .github/workflows/ci.yml
+├── docs/
+│   ├── QUALITY-AND-SECURITY.md
+│   ├── SECURITY-REPORT.md
+│   └── TEST-EVIDENCE.md
+├── tests/
+│   └── demo-contract.test.mjs
 ├── README.md
+├── SKILL.md
 └── tsconfig.json
 ```
+
+## Qualidade, segurança e homologação interna
+
+A versão 0.2.0 inclui quality gates automatizados no GitHub Actions:
+
+- ESLint.
+- Verificação estática TypeScript.
+- Testes automatizados de contrato da demonstração.
+- Build de produção.
+- Auditoria de vulnerabilidades das dependências de runtime.
+
+Consulte:
+- [Relatório de qualidade, segurança e homologação](docs/QUALITY-AND-SECURITY.md)
+- [Relatório de segurança](docs/SECURITY-REPORT.md)
+- [Registro de evidências de teste](docs/TEST-EVIDENCE.md)
+
+**Estado:** implementação dos controles registrada; aprovação de homologação depende da execução bem-sucedida do pipeline e da verificação do deployment. Não há certificação externa reivindicada.
+
+## Skill para agentes compatíveis
+
+O arquivo [SKILL.md](SKILL.md) documenta o escopo, os procedimentos de análise, validação, segurança e homologação para agentes compatíveis com o padrão SKILL.md.
 
 ## Evolução
 
@@ -111,4 +140,4 @@ A evolução desta demonstração deve preservar o isolamento em relação à in
 
 ---
 
-<p align="center"><strong>Tozato AI Core Demo</strong><br/>Demonstração pública independente · v0.1.0 · Documentação em Português (Brasil)</p>
+<p align="center"><strong>Tozato AI Core Demo</strong><br/>Demonstração pública independente · v0.2.0 · Documentação em Português (Brasil)</p>
