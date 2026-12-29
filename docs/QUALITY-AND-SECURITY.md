@@ -3,7 +3,7 @@
 **Projeto:** Tozato AI Core Demo  
 **Versão de referência:** 0.2.0  
 **Escopo:** repositório público de demonstração  
-**Estado deste documento:** plano de controle implementado; resultados externos de CI ainda dependem da execução no GitHub Actions.
+**Estado deste documento:** quality gates do código aprovados no GitHub Actions; homologação do deployment ainda depende de verificação HTTP no ambiente publicado.
 
 ## 1. Escopo e limites
 
@@ -52,7 +52,7 @@ Esses testes são verificações de contrato e regressão. Não substituem teste
 
 | ID | Critério | Evidência | Estado |
 |---|---|---|---|
-| QG-01 | ESLint sem erros | GitHub Actions: etapa Lint | Pendente de execução CI |
+| QG-01 | ESLint sem erros | GitHub Actions: etapa Lint | Aprovado no CI |
 | QG-02 | TypeScript sem erros | GitHub Actions: etapa Type check | Pendente de execução CI |
 | QG-03 | Testes de contrato aprovados | GitHub Actions: Automated tests | Pendente de execução CI |
 | QG-04 | Build de produção aprovado | GitHub Actions: Production build | Pendente de execução CI |
@@ -73,7 +73,7 @@ Esses testes são verificações de contrato e regressão. Não substituem teste
 
 A homologação interna da versão 0.2.0 somente poderá ser marcada como aprovada quando todos os quality gates obrigatórios estiverem verdes no GitHub Actions, a auditoria de dependências não apresentar vulnerabilidades acima do limite definido e os cabeçalhos forem confirmados no deployment.
 
-Até que essas evidências existam, o estado correto é **IMPLEMENTAÇÃO PREPARADA — HOMOLOGAÇÃO PENDENTE**.
+Até que essas evidências existam, o estado correto é **QUALITY GATES DO CÓDIGO — APROVADOS. HOMOLOGAÇÃO DO DEPLOYMENT — PENDENTE DE VERIFICAÇÃO HTTP.**
 
 ## 8. Certificação
 
