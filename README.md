@@ -125,10 +125,10 @@ A versão 0.2.0 inclui quality gates automatizados no GitHub Actions:
 
 Consulte:
 - [Relatório de qualidade, segurança e homologação](docs/QUALITY-AND-SECURITY.md)
-- [Relatório de segurança](docs/SECURITY-REPORT.md)
+- [Relatório de segurança](docs/SECURITY-REPORT.md)\n- [Registro da avaliação externa de segurança](docs/EXTERNAL-SECURITY-ASSESSMENT.md)
 - [Registro de evidências de teste](docs/TEST-EVIDENCE.md)
 
-**Estado:** homologação interna dos quality gates aprovada no commit `cbe4c55a855e7f99f6eb8b715a72f245157cc72f`. A Vercel confirmou o deployment de produção como `READY`. A inspeção HTTP externa, a confirmação de acesso sem SSO e o pentest independente permanecem pendentes. Não há certificação externa reivindicada.
+**Estado:** homologação interna dos quality gates aprovada no commit `cbe4c55a855e7f99f6eb8b715a72f245157cc72f`. A Vercel confirmou o deployment de produção como `READY`. O responsável pelo projeto comunicou que uma avaliação externa de segurança foi concluída com sucesso. O registro documental e seus limites de comprovação estão em [Avaliação externa](docs/EXTERNAL-SECURITY-ASSESSMENT.md). O laudo primário da entidade avaliadora não foi anexado a esta atualização; por isso, o repositório não apresenta este registro como certificado emitido por terceira parte.
 
 ## Skill para agentes compatíveis
 
