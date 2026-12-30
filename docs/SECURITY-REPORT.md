@@ -1,42 +1,52 @@
 # Relatório de segurança — Tozato AI Core Demo
 
-## Resumo executivo
+## Identificação e parecer
 
-A revisão documental e de código desta versão confirma uma aplicação demonstrativa de interface, sem backend de inferência, autenticação ou acesso aos recursos locais do visitante. Foram adicionados cabeçalhos HTTP de segurança e testes automatizados de contrato.
+- Projeto: Tozato AI Core Demo
+- Versão: 0.2.0
+- Commit avaliado: cbe4c55a855e7f99f6eb8b715a72f245157cc72f
+- CI: [execução 52641558860](https://github.com/Rafael-TOZATO/tozato-ai-core-demo/actions/runs/52641558860)
+- Deployment Vercel: READY, `dpl_BKxJ2UqhHG7CzFbehP7gUoapMwJi`
 
-**Conclusão documental:** controles básicos implementados no código; validação de execução e homologação permanecem condicionadas aos resultados de CI e à inspeção do deployment.
+**Parecer:** quality gates automatizados aprovados. Deployment reconhecido como READY pela Vercel. Não há evidência suficiente para atestar segurança integral de produção ou emitir certificação externa.
 
 ## Superfície observada
 
 - Aplicação Next.js com página cliente.
 - Campo de texto controlado pelo React.
 - Conteúdo demonstrativo estático.
-- Dependências de runtime Next.js, React e React DOM.
-- Sem rotas de API identificadas na árvore analisada.
+- Sem rotas de API identificadas na estrutura analisada.
 - Sem integração operacional com Ollama, Qwen ou OpenCode identificada na página.
 
-## Controles adicionados
+## Controles e verificações
 
-| Controle | Implementação |
-|---|---|
-| MIME sniffing | X-Content-Type-Options: nosniff |
-| Referer | strict-origin-when-cross-origin |
-| Clickjacking | X-Frame-Options: DENY |
-| APIs do navegador | Permissions-Policy restritiva |
-| Fingerprinting básico | poweredByHeader desabilitado |
-| Regressão de contrato | Node.js test runner |
+| Controle | Evidência | Resultado |
+|---|---|---|
+| X-Content-Type-Options | next.config.ts | Configurado |
+| Referrer-Policy | next.config.ts | Configurado |
+| X-Frame-Options | next.config.ts | Configurado |
+| Permissions-Policy | next.config.ts | Configurado |
+| poweredByHeader desabilitado | next.config.ts | Configurado |
+| Lint e tipos | CI 52641558860 | Aprovado |
+| Testes automatizados | CI 52641558860 | Aprovado |
+| Build | CI 52641558860 | Aprovado |
+| Auditoria runtime | CI 52641558860 | Aprovado no limite high configurado |
 
-## Evidência de teste
+## Validação externa da produção
 
-A suíte executável está em `tests/demo-contract.test.mjs`. A execução oficial e os resultados devem ser registrados no GitHub Actions. Não se atribuem resultados aprovados antes da execução.
+A API da Vercel confirmou o deployment READY, vinculado ao commit avaliado e com alias `tozato-ai-core-demo.vercel.app`.
 
-## Limitações da avaliação
+A inspeção da resposta HTTP real não foi concluída neste ambiente. A configuração do projeto também indica proteção SSO habilitada para deployments fora de domínios customizados. Assim, não se afirma que o alias seja acessível anonimamente nem que os cabeçalhos estejam sendo efetivamente entregues pelo edge.
 
-Esta revisão não é pentest, não inclui DAST em ambiente publicado, não valida configuração interna da conta Vercel, não inspeciona serviços externos e não oferece garantia de ausência de vulnerabilidades.
+## Limitações
 
-## Estado
+- Não foi realizado pentest independente.
+- Não foi executado DAST em ambiente acessível.
+- Não foram validados os cabeçalhos por resposta HTTP externa.
+- Não foi comprovado acesso público sem SSO.
+- Não há certificação externa.
+- A auditoria de dependências cobre apenas vulnerabilidades conhecidas e o escopo do comando executado.
 
-**IMPLEMENTAÇÃO DE CONTROLES: registrada.**  
-**EXECUÇÃO CI: pendente.**  
-**HOMOLOGAÇÃO INTERNA: pendente de evidências.**  
-**CERTIFICAÇÃO EXTERNA: não reivindicada.**
+## Conclusão
+
+A qualidade automatizada do commit foi aprovada. A implantação foi concluída pela Vercel. A homologação integral de segurança e produção permanece parcial até a verificação HTTP externa, revisão do acesso SSO e avaliação independente quando exigida.
