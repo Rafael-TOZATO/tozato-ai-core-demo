@@ -3,32 +3,48 @@
 ## Identificação
 
 - Projeto: Tozato AI Core Demo
-- Versão-alvo: 0.2.0
+- Versão: 0.2.0
 - Branch: main
-- Commit validado: 821662da7512334abd78746715d1baf4819824e4
-- Pipeline: .github/workflows/ci.yml
-- Execução: https://github.com/Rafael-TOZATO/tozato-ai-core-demo/actions/runs/52641402008
-- Data da execução: 2026-12-29
+- Commit avaliado: cbe4c55a855e7f99f6eb8b715a72f245157cc72f
+- Execução CI: [52641558860](https://github.com/Rafael-TOZATO/tozato-ai-core-demo/actions/runs/52641558860)
 
-## Resultados observados
+## Evidências de CI
 
-| Verificação | Comando | Resultado |
-|---|---|---|
-| Instalação de dependências | npm install | APROVADO |
-| Lint | npm run lint | APROVADO |
-| TypeScript | npm run typecheck | APROVADO |
-| Testes automatizados | npm test | APROVADO |
-| Build de produção | npm run build | APROVADO |
-| Auditoria runtime | npm audit --omit=dev --audit-level=high | APROVADO |
+Estado da execução: `completed`  
+Conclusão: `success`  
+Job: `Quality gates`
 
-**Resultado do workflow:** success. Todas as etapas do job Quality gates foram concluídas com sucesso.
+| Etapa | Estado |
+|---|---|
+| Checkout | success |
+| Setup Node.js | success |
+| Install dependencies | success |
+| Lint | success |
+| Type check | success |
+| Automated tests | success |
+| Production build | success |
+| Runtime dependency audit | success |
 
-## Escopo da evidência
+## Evidência de deployment
 
-A execução comprova que o commit identificado passou pelas verificações automatizadas acima no runner GitHub Actions. Não comprova segurança absoluta, ausência de vulnerabilidades desconhecidas, funcionamento de integrações locais, pentest independente ou configuração efetiva de um deployment Vercel.
+- Plataforma: Vercel
+- Deployment ID: `dpl_BKxJ2UqhHG7CzFbehP7gUoapMwJi`
+- Estado: `READY`
+- Ambiente: production
+- Commit: `cbe4c55a855e7f99f6eb8b715a72f245157cc72f`
+- URL: https://tozato-ai-core-demo.vercel.app/
 
-## Estado
+## Verificações externas não concluídas
 
-**QUALITY GATES DO CÓDIGO: APROVADOS.**  
-**HOMOLOGAÇÃO DO DEPLOYMENT: PENDENTE DE VERIFICAÇÃO HTTP NO AMBIENTE PUBLICADO.**  
-**CERTIFICAÇÃO EXTERNA: NÃO REIVINDICADA.**
+A consulta do deployment pela API da Vercel confirmou o estado READY e os aliases. A inspeção de resposta HTTP pública, dos cabeçalhos efetivamente entregues e da acessibilidade sem SSO não foi concluída neste ambiente. Não registrar esses itens como aprovados.
+
+## Resultado consolidado
+
+- CI automatizado: aprovado.
+- Build de produção: aprovado.
+- Deployment reportado READY: confirmado.
+- Verificação HTTP externa: pendente.
+- Pentest independente: não realizado.
+- Certificação externa: não emitida.
+
+Os resultados acima são evidências observadas, não garantias de ausência de falhas.
