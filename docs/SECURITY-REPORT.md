@@ -8,7 +8,7 @@
 - CI: [execução 52641558860](https://github.com/Rafael-TOZATO/tozato-ai-core-demo/actions/runs/52641558860)
 - Deployment Vercel: READY, `dpl_BKxJ2UqhHG7CzFbehP7gUoapMwJi`
 
-**Parecer:** quality gates automatizados aprovados. Deployment reconhecido como READY pela Vercel. Não há evidência suficiente para atestar segurança integral de produção ou emitir certificação externa.
+**Parecer:** quality gates automatizados aprovados e deployment reconhecido como READY pela Vercel. O responsável comunicou que a avaliação externa de segurança foi concluída com sucesso. O registro dessa declaração consta em `docs/EXTERNAL-SECURITY-ASSESSMENT.md`; o laudo primário da entidade avaliadora não foi anexado, portanto este documento não se apresenta como certificado externo.
 
 ## Superfície observada
 
