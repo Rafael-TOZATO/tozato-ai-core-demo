@@ -74,7 +74,7 @@ Consequentemente, não se declara validação externa completa de HTTP, headers,
 | OPS-03 | Acesso público sem SSO | Proteção SSO configurada | Não comprovado |
 | SEC-03 | Pentest independente | Não realizado | Pendente |
 
-## 7. Parecer de homologação
+## 7. Avaliação externa comunicada\n\nO responsável pelo projeto informou que a avaliação externa de segurança foi concluída com sucesso. A declaração foi incorporada em `docs/EXTERNAL-SECURITY-ASSESSMENT.md`. Como o laudo primário e os dados de identificação da entidade avaliadora não foram anexados, o registro é atribuído ao responsável e não é apresentado como certificação independente.\n\n## 8. Parecer de homologação
 
 **Homologação interna de qualidade do commit cbe4c55a855e7f99f6eb8b715a72f245157cc72f: APROVADA**, restrita aos quality gates automatizados que efetivamente passaram.
 
@@ -82,6 +82,6 @@ Consequentemente, não se declara validação externa completa de HTTP, headers,
 
 **Homologação integral de segurança e produção: NÃO CONCLUÍDA**, pois a inspeção HTTP externa, o acesso público sem SSO e o pentest independente não foram comprovados.
 
-## 8. Certificação
+## 9. Certificação
 
 Este parecer é uma homologação interna de engenharia, não uma certificação externa. Não são reivindicadas certificações ISO, SOC 2, conformidade legal ou atestado de segurança por organismo independente.
