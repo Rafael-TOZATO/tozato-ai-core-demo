@@ -38,7 +38,7 @@ O **Tozato AI Core Demo** apresenta uma interface web de referência para intera
 | Linguagem | TypeScript 5 |
 | Estilização | CSS |
 | Execução | Node.js |
-| Hospedagem prevista | Vercel |
+| Hospedagem | Vercel |
 
 A aplicação utiliza componentes React no cliente para controlar a interação demonstrativa. A experiência apresentada não depende de serviços externos de inferência.
 
@@ -128,7 +128,7 @@ Consulte:
 - [Relatório de segurança](docs/SECURITY-REPORT.md)
 - [Registro de evidências de teste](docs/TEST-EVIDENCE.md)
 
-**Estado:** implementação dos controles registrada; aprovação de homologação depende da execução bem-sucedida do pipeline e da verificação do deployment. Não há certificação externa reivindicada.
+**Estado:** homologação interna dos quality gates aprovada no commit `cbe4c55a855e7f99f6eb8b715a72f245157cc72f`. A Vercel confirmou o deployment de produção como `READY`. A inspeção HTTP externa, a confirmação de acesso sem SSO e o pentest independente permanecem pendentes. Não há certificação externa reivindicada.
 
 ## Skill para agentes compatíveis
 
