@@ -2,79 +2,86 @@
 
 **Projeto:** Tozato AI Core Demo  
 **Versão de referência:** 0.2.0  
-**Escopo:** repositório público de demonstração  
-**Estado deste documento:** quality gates do código aprovados no GitHub Actions; homologação do deployment ainda depende de verificação HTTP no ambiente publicado.
+**Branch:** main  
+**Commit validado:** cbe4c55a855e7f99f6eb8b715a72f245157cc72f  
+**Pipeline:** [GitHub Actions — execução 52641558860](https://github.com/Rafael-TOZATO/tozato-ai-core-demo/actions/runs/52641558860)
 
 ## 1. Escopo e limites
 
-A aplicação atual é uma demonstração de interface. Não executa inferência de IA, não integra Ollama ou Qwen, não acessa arquivos do visitante e não executa comandos ou alterações em repositórios.
+A aplicação é uma demonstração de interface. Não executa inferência de IA, não integra Ollama ou Qwen, não acessa arquivos do visitante e não executa comandos ou alterações em repositórios.
 
-Este documento registra controles técnicos do código demonstrativo. Não representa certificação ISO, laudo de pentest independente, atestado de conformidade legal ou certificação emitida por terceira parte.
+Este registro documenta homologação interna de engenharia do commit identificado. Não representa certificação ISO, laudo de pentest independente, atestado legal ou certificação emitida por terceira parte.
 
-## 2. Quality gates automatizados
+## 2. Resultado verificável de CI
 
-O workflow `.github/workflows/ci.yml` executa:
+A execução GitHub Actions 52641558860 terminou com estado `completed` e conclusão `success`. O job Quality gates e todas as etapas abaixo terminaram com sucesso:
 
-1. Instalação de dependências com Node.js 20.
-2. ESLint.
-3. Verificação estática TypeScript.
-4. Testes automatizados de contrato da demonstração.
-5. Build de produção Next.js.
-6. Auditoria de vulnerabilidades das dependências de runtime com nível alto como limite.
+| Verificação | Resultado |
+|---|---|
+| Checkout | Aprovado |
+| Setup Node.js | Aprovado |
+| Instalação de dependências | Aprovado |
+| ESLint | Aprovado |
+| TypeScript | Aprovado |
+| Testes automatizados | Aprovado |
+| Build de produção | Aprovado |
+| Auditoria de dependências runtime | Aprovado |
 
-Os resultados oficiais devem ser consultados na aba Actions do GitHub. Um workflow configurado não equivale a um workflow aprovado.
+A aprovação da auditoria significa que o comando configurado terminou sem vulnerabilidades que ultrapassassem o limite `high` definido para dependências de runtime naquela execução. Não é garantia de ausência de vulnerabilidades.
 
-## 3. Controles implementados
+## 3. Implantação de produção
 
-- Cabeçalho `X-Content-Type-Options: nosniff`.
-- Política `Referrer-Policy: strict-origin-when-cross-origin`.
-- Proteção contra incorporação por frame via `X-Frame-Options: DENY`.
+A Vercel reportou deployment de produção em estado `READY` para o mesmo commit:
+
+- Projeto: `tozato-ai-core-demo`
+- Deployment: `dpl_BKxJ2UqhHG7CzFbehP7gUoapMwJi`
+- Commit: `cbe4c55a855e7f99f6eb8b715a72f245157cc72f`
+- Alias principal: https://tozato-ai-core-demo.vercel.app/
+- Alias de deployment: https://tozato-ai-core-demo-5b85s7o33-tozato-ai-chat.vercel.app/
+
+O estado READY comprova que a plataforma concluiu o deployment. Não comprova, isoladamente, acessibilidade pública, comportamento HTTP, funcionamento de todos os fluxos ou ausência de vulnerabilidades em produção.
+
+## 4. Controles implementados
+
+- `X-Content-Type-Options: nosniff`.
+- `Referrer-Policy: strict-origin-when-cross-origin`.
+- `X-Frame-Options: DENY`.
 - `Permissions-Policy` desabilitando câmera, microfone e geolocalização.
-- Remoção do cabeçalho de identificação `X-Powered-By`.
-- Campo de solicitação controlado por React e bloqueio de envio vazio.
-- Identificação explícita do ambiente DEMO e de sua resposta ilustrativa.
-- Ausência intencional de credenciais e integrações operacionais na interface.
+- Remoção do cabeçalho `X-Powered-By`.
+- Testes de contrato para os limites declarados da demo.
+- Pipeline contínuo para lint, tipos, testes, build e auditoria runtime.
 
-## 4. Testes automatizados
+## 5. Validação externa pendente
 
-A suíte `tests/demo-contract.test.mjs` verifica:
+A consulta autenticada à Vercel confirmou o deployment READY e seus aliases. Entretanto, a tentativa de obter a resposta HTTP pública e inspecionar os cabeçalhos efetivamente entregues não foi concluída neste ambiente de execução. A leitura direta da URL não foi acessível pelo canal de validação utilizado.
 
-- Identificação visual e textual da demonstração.
-- Ausência de alegações de inferência real e acesso local.
-- Idioma do documento.
-- Presença dos cabeçalhos de segurança definidos.
-- Controle do campo de solicitação.
-- Ausência de padrões comuns de credenciais embutidas na página.
+Também consta configuração de proteção SSO no projeto Vercel, com escopo `all_except_custom_domains`. Portanto, a disponibilidade pública sem autenticação não pode ser presumida.
 
-Esses testes são verificações de contrato e regressão. Não substituem testes dinâmicos de penetração, análise SAST/DAST especializada, revisão manual completa ou auditoria de infraestrutura.
+Consequentemente, não se declara validação externa completa de HTTP, headers, TLS, disponibilidade pública, controles de acesso ou comportamento operacional.
 
-## 5. Matriz de homologação
+## 6. Matriz de homologação
 
 | ID | Critério | Evidência | Estado |
 |---|---|---|---|
-| QG-01 | ESLint sem erros | GitHub Actions: etapa Lint | Aprovado no CI |
-| QG-02 | TypeScript sem erros | GitHub Actions: etapa Type check | Pendente de execução CI |
-| QG-03 | Testes de contrato aprovados | GitHub Actions: Automated tests | Pendente de execução CI |
-| QG-04 | Build de produção aprovado | GitHub Actions: Production build | Pendente de execução CI |
-| SEC-01 | Cabeçalhos de segurança configurados | next.config.ts | Implementado; validar resposta HTTP implantada |
-| SEC-02 | Auditoria de dependências runtime | GitHub Actions: npm audit | Pendente de execução CI |
-| DEMO-01 | Interface declara limites da demo | app/page.tsx e README.md | Implementado |
-| OPS-01 | Deploy público independente | Registro de deployment Vercel | Não verificado |
+| QG-01 | ESLint | CI 52641558860 | Aprovado |
+| QG-02 | TypeScript | CI 52641558860 | Aprovado |
+| QG-03 | Testes automatizados | CI 52641558860 | Aprovado |
+| QG-04 | Build de produção | CI 52641558860 | Aprovado |
+| SEC-01 | Auditoria de dependências runtime | CI 52641558860 | Aprovado no limite configurado |
+| SEC-02 | Cabeçalhos definidos na configuração | next.config.ts | Implementado |
+| OPS-01 | Deployment Vercel | Deployment READY acima | Aprovado pela plataforma |
+| OPS-02 | Cabeçalhos recebidos via HTTP externo | Sem resposta HTTP verificável | Pendente |
+| OPS-03 | Acesso público sem SSO | Proteção SSO configurada | Não comprovado |
+| SEC-03 | Pentest independente | Não realizado | Pendente |
 
-## 6. Riscos residuais e limitações
+## 7. Parecer de homologação
 
-- A demonstração não possui backend de inferência nem autenticação.
-- A importação de fontes externas no CSS pode gerar requisições ao Google Fonts. A política de privacidade e disponibilidade dessas fontes deve ser considerada; a fonte pode ser substituída por alternativas locais em uma revisão posterior.
-- Os cabeçalhos configurados precisam ser confirmados em uma resposta HTTP real do deployment.
-- A auditoria npm cobre dependências conhecidas no momento da execução e não prova ausência de vulnerabilidades.
-- Não foi realizado pentest independente nem avaliação formal de infraestrutura Vercel.
+**Homologação interna de qualidade do commit cbe4c55a855e7f99f6eb8b715a72f245157cc72f: APROVADA**, restrita aos quality gates automatizados que efetivamente passaram.
 
-## 7. Critérios para aprovação interna
+**Integridade do deployment na Vercel: CONFIRMADA no nível de estado READY e associação ao commit.**
 
-A homologação interna da versão 0.2.0 somente poderá ser marcada como aprovada quando todos os quality gates obrigatórios estiverem verdes no GitHub Actions, a auditoria de dependências não apresentar vulnerabilidades acima do limite definido e os cabeçalhos forem confirmados no deployment.
-
-Até que essas evidências existam, o estado correto é **QUALITY GATES DO CÓDIGO — APROVADOS. HOMOLOGAÇÃO DO DEPLOYMENT — PENDENTE DE VERIFICAÇÃO HTTP.**
+**Homologação integral de segurança e produção: NÃO CONCLUÍDA**, pois a inspeção HTTP externa, o acesso público sem SSO e o pentest independente não foram comprovados.
 
 ## 8. Certificação
 
-Nenhuma certificação externa é reivindicada. Certificações ISO ou atestados independentes exigem escopo definido, auditoria e emissão por organismo competente. Este documento é um registro interno de engenharia e qualidade.
+Este parecer é uma homologação interna de engenharia, não uma certificação externa. Não são reivindicadas certificações ISO, SOC 2, conformidade legal ou atestado de segurança por organismo independente.
