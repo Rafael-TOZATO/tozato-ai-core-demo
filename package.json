@@ -12,6 +12,7 @@
     "verify": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "16.4.5",
     "react": "19.2.9",
     "react-dom": "19.2.9"
